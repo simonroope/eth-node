@@ -1,0 +1,48 @@
+version: "3.8"
+
+services:
+  geth:
+    build: ./geth
+    image: custom-geth
+    container_name: geth-sepolia
+    command: >
+      geth --sepolia
+      --datadir /data
+      --http
+      --http.addr 0.0.0.0
+      --http.port 8545
+      --http.api eth,net,web3
+      --authrpc.addr 0.0.0.0
+      --authrpc.port 8551
+      --authrpc.vhosts=localhost,geth
+      --authrpc.jwtsecret /jwt/jwt.hex
+    volumes:
+      - ./data/geth:/data
+      - ./jwt:/jwt
+    ports:
+      - "8545:8545"
+      - "30303:30303"
+
+  prysm:
+    build: ./prysm
+    image: custom-prysm
+    container_name: prysm-sepolia
+    environment:
+      PRYSM_ALLOW_UNVERIFIED_BINARIES: "1"
+    command:
+      - /prysm.sh
+      - beacon-chain
+      - --accept-terms-of-use
+      - --sepolia
+      - --execution-endpoint=http://geth:8551
+      - --jwt-secret=/jwt/jwt.hex
+      - --checkpoint-sync-url=https://sepolia.checkpoint-sync.ethpandaops.io
+      - --datadir=/data
+    depends_on:
+      - geth
+    volumes:
+      - ./data/prysm:/data
+      - ./jwt:/jwt
+    ports:
+      - "4000:4000"
+      - "13000:13000"

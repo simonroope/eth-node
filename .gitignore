@@ -1,0 +1,15 @@
+# Chain / CL data (large, local-only)
+/data/
+
+# Engine API JWT — do not commit
+/jwt/*.hex
+
+# OS / editor
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Local env overrides
+.env
+.env.*

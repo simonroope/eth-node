@@ -12,6 +12,8 @@ services:
       --http.addr 0.0.0.0
       --http.port 8545
       --http.api eth,net,web3
+      --http.corsdomain=*
+      --http.vhosts=*
       --authrpc.addr 0.0.0.0
       --authrpc.port 8551
       --authrpc.vhosts=localhost,geth

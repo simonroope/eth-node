@@ -2,6 +2,15 @@
 
 Docker Compose stack for a **Sepolia** node: **Geth** (execution) and **Prysm** (consensus / beacon).
 
+Execution Layer handles (Geth)
+• Transactions
+• Smart Contracts
+• State
+Consensys Layer handles (Prysm. Alternatives: Lighthouse, Teku, Nimbus)
+• Block Validation
+• Validator coordination
+• Finality (block can never be reversed or changed)
+
 ## Requirements
 
 - [Docker](https://docs.docker.com/get-docker/) and Docker Compose v2
@@ -40,12 +49,12 @@ docker compose down
 
 ## Ports
 
-| Service | Host port | Purpose |
-|--------|-----------|---------|
-| Geth   | `8545`    | HTTP JSON-RPC (`eth_*`, etc.) |
-| Geth   | `30303`   | Execution P2P |
-| Prysm  | `4000`    | Beacon gRPC (bound in container; adjust if you need host access) |
-| Prysm  | `13000`   | Consensus P2P |
+| Service | Host port | Purpose       |
+|---------|-----------|---------------|
+| Geth    | `8545`    | HTTP JSON-RPC (`eth_*`, etc.) |
+| Geth    | `30303`   | Execution P2P |
+| Prysm   | `4000`    | Beacon gRPC (bound in container; adjust if you need host access) |
+| Prysm   | `13000`   | Consensus P2P |
 
 ## Data
 

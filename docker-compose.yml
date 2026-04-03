@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
   geth:
     build: ./geth
@@ -8,6 +6,7 @@ services:
     command: >
       geth --sepolia
       --datadir /data
+      --ipcdisable
       --http
       --http.addr 0.0.0.0
       --http.port 8545
